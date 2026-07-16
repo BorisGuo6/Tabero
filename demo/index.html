@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tabero Demo</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #11182d;
+      --panel-2: #141c33;
+      --ink: #e5eefc;
+      --muted: #9eb0d0;
+      --line: rgba(255,255,255,.10);
+      --accent: #79a9ff;
+      --good: #3ddc97;
+      --warn: #f7c948;
+      --bad: #ff7b72;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 14px/1.45 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(1200px 700px at 20% 0%, #16213d 0%, var(--bg) 52%) fixed;
+      color: var(--ink);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    header {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .hero, .status, .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 14px 34px rgba(0,0,0,.28);
+    }
+    .hero { padding: 22px; overflow: hidden; }
+    .hero h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: 0; }
+    .hero p { margin: 0; color: var(--muted); max-width: 72ch; }
+    .status { padding: 18px; }
+    .status h2, .section h2 { margin: 0 0 10px; font-size: 16px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card { padding: 14px; background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015)); }
+    .card h3 { margin: 0 0 8px; font-size: 15px; }
+    .card p { margin: 6px 0 0; color: var(--muted); }
+    .media {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      background: #0b1326;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .section { margin-top: 18px; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(121,169,255,.12);
+      color: var(--ink);
+      border: 1px solid rgba(121,169,255,.22);
+      font-size: 12px;
+    }
+    .pill.good { background: rgba(61,220,151,.12); border-color: rgba(61,220,151,.22); }
+    .pill.warn { background: rgba(247,201,72,.12); border-color: rgba(247,201,72,.22); }
+    .pill.bad { background: rgba(255,123,114,.12); border-color: rgba(255,123,114,.22); }
+    .links a { color: var(--accent); text-decoration: none; }
+    .links a:hover { text-decoration: underline; }
+    @media (max-width: 960px) {
+      header, .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <section class="hero">
+        <h1>Tabero Demo</h1>
+        <p>
+          This page previews the paper assets bundled with the repository.
+          It is a lightweight local front-end so you can inspect the published
+          gentle-manipulation examples without needing the full simulator UI.
+        </p>
+        <div class="meta">
+          <span class="pill good">Paper demo assets</span>
+          <span class="pill">Local static frontend</span>
+          <span class="pill warn">No simulator required</span>
+        </div>
+      </section>
+      <aside class="status">
+        <h2>Status</h2>
+        <div class="links">
+          <div><a href="../README.md" target="_blank" rel="noreferrer">Repository README</a></div>
+          <div><a href="../docs/OPENPI.zh-CN.md" target="_blank" rel="noreferrer">OpenPI guide</a></div>
+          <div><a href="../docs/REPRODUCTION.zh-CN.md" target="_blank" rel="noreferrer">Reproduction guide</a></div>
+        </div>
+        <p style="color:var(--muted); margin:14px 0 0;">
+          If you want a live rollout UI next, I can wire the simulator output into a
+          replay viewer after a real run finishes.
+        </p>
+      </aside>
+    </header>
+
+    <section class="section">
+      <h2>Published manipulation demos</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Task 1 - Gentle success</h3>
+          <img class="media" src="../docs/assets/task1_gentle_success.gif" alt="Task 1 gentle success" />
+          <p>Gently pick up cream cheese and place it in the basket.</p>
+        </article>
+        <article class="card">
+          <h3>Task 1 - Failure case</h3>
+          <img class="media" src="../docs/assets/task1_gentle_failure.gif" alt="Task 1 failure case" />
+          <p>Shows the tradeoff between reduced force and reliable grasping.</p>
+        </article>
+        <article class="card">
+          <h3>Task 7 - Firm success</h3>
+          <img class="media" src="../docs/assets/task7_firm_success.gif" alt="Task 7 firm success" />
+          <p>Standard force level applied for the chocolate pudding task.</p>
+        </article>
+        <article class="card">
+          <h3>Task 7 - Gentle success</h3>
+          <img class="media" src="../docs/assets/task7_gentle_success.gif" alt="Task 7 gentle success" />
+          <p>Reduced force while keeping the grasp stable.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
