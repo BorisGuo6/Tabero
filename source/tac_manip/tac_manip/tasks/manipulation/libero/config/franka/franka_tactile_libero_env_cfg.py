@@ -317,6 +317,12 @@ class JointPositionTactileLiberoCameraEnvCfg(JointPositionLiberoCameraEnvCfg):
         self.scene.robot.init_state.pos = self.libero_config.robot_base_pos
         self.scene.robot.init_state.rot = self.libero_config.robot_base_ori
 
+        # The GelSight cases extend below the standard Panda hand and occlude the
+        # stock wrist camera. Move the optical center forward along its viewing
+        # axis so eye_in_hand remains an RGB scene view instead of rendering the
+        # inside of the gripper geometry.
+        self.scene.eye_in_hand_cam.offset.pos = (0.05, 0.0, 0.06)
+
         # add gelsight mini sensor with rgb and marker motion field output
         self.tactile_marker_0_cfg = FRAME_MARKER_CFG.copy()
         self.tactile_marker_0_cfg.markers["frame"].scale = (0.05, 0.05, 0.05)
